@@ -9,6 +9,7 @@
     "rejected": {
         "no-fees": "A resource provider offered to cover this transaction for a fee, but fee-based transactions are disabled by the configuration using `allowFees = false`.",
         "original-modified": "The original transaction returned by the resource provider has been modified too much. Continuing without the resource provider",
-        "max-fee": "The fee requested by the resource provider is unusually high and has been rejected."
+        "max-fee": "The fee requested by the resource provider is unusually high and has been rejected.",
+        "unavailable": "The resource provider did not accept this transaction."
     }
 }

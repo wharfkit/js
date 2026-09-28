@@ -3,6 +3,9 @@
         "path": "https://jungle4.greymass.com/v1/resource_provider/request_transaction",
         "params": {
             "method": "POST",
+            "headers": {
+                "Content-Type": "application/json"
+            },
             "body": "{\"request\":\"esr://gmNgZEp4fD7VW5H3-pYrDEDAyLCsyYT5lUEokB2ua3P2LKOBE8fNg6W-j0GyDBM2nrKACTRsnBgXq9Z7ypIVLMXA4uofDKLFyzMSi9KyM0sUMosVSjJSFZJSi0sUbIyBZjMAAA\",\"signer\":{\"actor\":\"wharfkit1113\",\"permission\":\"test\"}}"
         }
     },

@@ -18,9 +18,11 @@ import {ContractKit} from '@wharfkit/contract'
 import {
     makeClient,
     makeMockTransaction,
+    mockFetch,
     mockSession,
     mockSessionArgs,
     mockSessionOptions,
+    MockUserInterface,
 } from '@wharfkit/mock-data'
 
 import {TransactPluginResourceProvider} from '$lib'
@@ -334,6 +336,87 @@ suite('resource provider', function () {
             } else {
                 assert.fail('No transaction was returned from transact call.')
             }
+        })
+        test('sends the provider request as JSON', async function () {
+            let providerInit: RequestInit | undefined
+            const session = new Session(
+                {
+                    ...mockSessionArgs,
+                    permissionLevel: 'wharfkit1113@test',
+                },
+                {
+                    ...mockSessionOptions,
+                    fetch: (url: string, init?: RequestInit) => {
+                        if (url.endsWith('/v1/resource_provider/request_transaction')) {
+                            providerInit = init
+                        }
+                        return mockFetch(url, init)
+                    },
+                    transactPlugins: [new TransactPluginResourceProvider()],
+                }
+            )
+            const response = await session.transact({
+                action: {
+                    authorization: [{actor: 'wharfkit1113', permission: 'test'}],
+                    account: 'eosio.token',
+                    name: 'transfer',
+                    data: {
+                        from: 'wharfkit1113',
+                        to: 'wharfkittest',
+                        quantity: '0.0001 EOS',
+                        memo: 'wharfkit is the best... <3',
+                    },
+                },
+            })
+            assert.deepEqual(providerInit?.headers, {'Content-Type': 'application/json'})
+            assert.equal(String(response.transaction?.actions[0].account), 'greymassnoop')
+        })
+        test('reports a rejected provider request and continues', async function () {
+            const ui = new (class extends MockUserInterface {
+                translate(key: string, options?: {default?: string}) {
+                    return options?.default || key
+                }
+            })()
+            const session = new Session(
+                {
+                    ...mockSessionArgs,
+                    permissionLevel: 'wharfkit1113@test',
+                },
+                {
+                    ...mockSessionOptions,
+                    ui,
+                    fetch: (url: string, init?: RequestInit) => {
+                        if (url.endsWith('/v1/resource_provider/request_transaction')) {
+                            return Promise.resolve(
+                                new Response(JSON.stringify({message: 'Error: Bad Request'}), {
+                                    status: 400,
+                                })
+                            )
+                        }
+                        return mockFetch(url, init)
+                    },
+                    transactPlugins: [new TransactPluginResourceProvider()],
+                }
+            )
+            const response = await session.transact(
+                {
+                    action: {
+                        authorization: [{actor: 'wharfkit1113', permission: 'test'}],
+                        account: 'eosio.token',
+                        name: 'transfer',
+                        data: {
+                            from: 'wharfkit1113',
+                            to: 'wharfkittest',
+                            quantity: '0.0001 EOS',
+                            memo: 'wharfkit is the best... <3',
+                        },
+                    },
+                },
+                {broadcast: false}
+            )
+            assert.lengthOf(response.transaction?.actions || [], 1)
+            const status = ui.messages.find((m) => m.startsWith('status:'))
+            assert.include(status, 'Error: Bad Request')
         })
         test('gracefully handles network failure when endpoint is unreachable', async function () {
             this.timeout(5000)

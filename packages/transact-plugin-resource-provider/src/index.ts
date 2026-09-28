@@ -120,6 +120,22 @@ export class TransactPluginResourceProvider extends AbstractTransactPlugin {
         )
     }
 
+    reportUnavailable(
+        context: TransactContext,
+        t: (key: string, options: {default: string; [key: string]: unknown}) => string,
+        reason: string
+    ): void {
+        if (context.ui) {
+            context.ui.status(
+                `${t('rejected.unavailable', {
+                    default: 'The resource provider did not accept this transaction.',
+                })} (${reason}) ${t('will-continue', {
+                    default: 'The transaction will continue without the resource provider.',
+                })}`
+            )
+        }
+    }
+
     getEndpoint(chain: ChainDefinition): string {
         return this.endpoints[String(chain.id)]
     }
@@ -183,13 +199,15 @@ export class TransactPluginResourceProvider extends AbstractTransactPlugin {
         try {
             response = await context.fetch(url, {
                 method: 'POST',
+                headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({
                     request: modifiedRequest,
                     signer: context.permissionLevel,
                 }),
             })
             json = await response.json()
-        } catch {
+        } catch (error) {
+            this.reportUnavailable(context, t, String(error))
             return {
                 request,
             }
@@ -198,7 +216,9 @@ export class TransactPluginResourceProvider extends AbstractTransactPlugin {
         // If the resource provider refused to process this request
         // OR the status isn't an expected 200 or 402,
         // return the original request without modification.
-        if (response.status === 400 || ![200, 402].includes(response.status)) {
+        if (![200, 402].includes(response.status)) {
+            const reason = (json as {message?: string})?.message || `HTTP ${response.status}`
+            this.reportUnavailable(context, t, reason)
             return {
                 request,
             }

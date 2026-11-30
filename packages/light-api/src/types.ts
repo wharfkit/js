@@ -197,7 +197,7 @@ export class AccountInfoResponse extends Struct {
     declare delegated_to: DelegatedBandwidthTo[]
     @Struct.field(LinkAuth, {array: true}) declare linkauth: LinkAuth[]
     @Struct.field(Permission, {array: true}) declare permissions: Permission[]
-    @Struct.field(ResourceInfo) declare resources: ResourceInfo
+    @Struct.field(ResourceInfo, {optional: true}) declare resources?: ResourceInfo
     @Struct.field(CodeHashEntry, {optional: true}) declare code?: CodeHashEntry
 }
 
@@ -235,5 +235,5 @@ export class AccountResponse extends Struct {
     @Struct.field(LinkAuth, {array: true}) declare linkauth: LinkAuth[]
     @Struct.field(Permission, {array: true}) declare permissions: Permission[]
     @Struct.field(RexDisplayBalances) declare rex: RexDisplayBalances
-    @Struct.field(ResourceInfo) declare resources: ResourceInfo
+    @Struct.field(ResourceInfo, {optional: true}) declare resources?: ResourceInfo
 }

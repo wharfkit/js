@@ -13,6 +13,9 @@ import {mockFetch} from '@wharfkit/mock-data'
 
 import {LightAPIClient, Types} from '$lib'
 
+import accountInfoFixture from './data/360c0e0b21b9a54be659beeb221221550b135e5f.json'
+import accountFixture from './data/40f27138e2999199dbae79e68222c2eac162a9e8.json'
+
 const client = new APIClient({
     provider: new FetchProvider('https://eos.light-api.net', {fetch: mockFetch}),
 })
@@ -45,7 +48,7 @@ suite('Light API', function () {
         assert.instanceOf(response.chain.chainid, Checksum256)
         assert.instanceOf(response.permissions[0].perm, Name)
         assert.instanceOf(response.permissions[0].auth.keys[0].public_key, PublicKey)
-        assert.instanceOf(response.resources.ram_bytes, UInt64)
+        assert.instanceOf(response.resources?.ram_bytes, UInt64)
         assert.equal(response.balances.length, 45)
         assert.equal(response.rex.fund, '0.0000 EOS')
     })
@@ -58,8 +61,49 @@ suite('Light API', function () {
         assert.equal(String(response.account_name), 'teamgreymass')
         assert.instanceOf(response.permissions[0].auth.keys[0].public_key, PublicKey)
         assert.instanceOf(response.delegated_from[0].net_weight, Int64)
+        assert.instanceOf(response.resources?.ram_bytes, UInt64)
         assert.equal(response.linkauth.length, 12)
         assert.equal(String(response.permissions[0].perm), 'active')
+    })
+
+    for (const [method, fixture] of [
+        ['get_account', accountFixture],
+        ['get_accinfo', accountInfoFixture],
+    ] as const) {
+        for (const [description, resources] of [
+            ['null', null],
+            ['omitted', undefined],
+        ] as const) {
+            test(`${method} decodes delegations with ${description} resources`, async function () {
+                const client = new LightAPIClient(
+                    new APIClient({
+                        provider: new FetchProvider('https://eos.light-api.net', {
+                            fetch: async () =>
+                                Response.json({...fixture.json, resources, delegated_from: []}),
+                        }),
+                    })
+                )
+                const response = await client[method]('eos', 'teamgreymass')
+
+                assert.isUndefined(response.resources)
+                assert.deepEqual(response.delegated_from, [])
+                assert.lengthOf(response.delegated_to, 1)
+                assert.instanceOf(response.delegated_to[0].account_name, Name)
+                assert.instanceOf(response.delegated_to[0].net_weight, Int64)
+                assert.equal(String(response.delegated_to[0].net_weight), '1')
+            })
+        }
+    }
+
+    test('requires RAM bytes in a populated resource record', function () {
+        assert.throws(
+            () =>
+                Types.AccountInfoResponse.from({
+                    ...accountInfoFixture.json,
+                    resources: {cpu_weight: 0, net_weight: 2},
+                }),
+            /root\.resources\.ram_bytes/
+        )
     })
 
     test('get_balances', async function () {

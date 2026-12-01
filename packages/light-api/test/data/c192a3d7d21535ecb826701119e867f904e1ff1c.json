@@ -1,0 +1,237 @@
+{
+    "request": {
+        "path": "https://eos.light-api.net/api/account/wax/eosio.saving",
+        "params": {
+            "method": "GET",
+            "headers": {}
+        }
+    },
+    "status": 200,
+    "json": {
+        "delegated_to": [
+            {
+                "net_weight": 0,
+                "account_name": "4nbqy.wam",
+                "cpu_weight": 6000000000000
+            },
+            {
+                "net_weight": 10000000000,
+                "account_name": "bcbrawlers",
+                "cpu_weight": 40800000000000
+            },
+            {
+                "cpu_weight": 200000000000,
+                "account_name": "bridge.wax",
+                "net_weight": 0
+            },
+            {
+                "account_name": "dk2ausetup11",
+                "cpu_weight": 125000000000000,
+                "net_weight": 0
+            },
+            {
+                "net_weight": 0,
+                "cpu_weight": 70000000000000,
+                "account_name": "fd4b42f3f35e"
+            },
+            {
+                "net_weight": 100000000000,
+                "cpu_weight": 20000000000000,
+                "account_name": "h.musicmogul"
+            },
+            {
+                "cpu_weight": 70000000000000,
+                "account_name": "huzeafpaxmlw",
+                "net_weight": 0
+            },
+            {
+                "account_name": "lnsuo.wam",
+                "cpu_weight": 3250000000000,
+                "net_weight": 80000000000
+            },
+            {
+                "account_name": "managed.wax",
+                "cpu_weight": 30000000000000,
+                "net_weight": 5000000000000
+            },
+            {
+                "net_weight": 0,
+                "cpu_weight": 20000000000000,
+                "account_name": "mint.facings"
+            },
+            {
+                "account_name": "oracle.wax",
+                "cpu_weight": 320000000000000,
+                "net_weight": 0
+            },
+            {
+                "cpu_weight": 2000000000000,
+                "account_name": "premint.nft",
+                "net_weight": 0
+            },
+            {
+                "account_name": "redeem.nft",
+                "cpu_weight": 3010000000000,
+                "net_weight": 2000000000
+            },
+            {
+                "net_weight": 100000000000,
+                "cpu_weight": 100000000000000,
+                "account_name": "rng1.wax"
+            },
+            {
+                "account_name": "rng2.wax",
+                "cpu_weight": 100000000000000,
+                "net_weight": 100000000000
+            },
+            {
+                "cpu_weight": 100000000000000,
+                "account_name": "rng3.wax",
+                "net_weight": 100000000000
+            },
+            {
+                "net_weight": 0,
+                "cpu_weight": 70000000000000,
+                "account_name": "rwjonvzncvhq"
+            },
+            {
+                "account_name": "sales.nft",
+                "cpu_weight": 20000000000000,
+                "net_weight": 0
+            },
+            {
+                "cpu_weight": 200000000000000,
+                "account_name": "w.rplanet",
+                "net_weight": 0
+            },
+            {
+                "account_name": "waxpins",
+                "cpu_weight": 45000000000000,
+                "net_weight": 3000000000000
+            }
+        ],
+        "resources": null,
+        "chain": {
+            "block_num": 469349299,
+            "network": "wax",
+            "description": "WAX",
+            "systoken": "WAX",
+            "rex_enabled": 0,
+            "sync": 0,
+            "block_time": "2026-12-01 22:01:17",
+            "chainid": "1064487b3cd1a897ce03ae5b6a865651747e2e152090f99c1d19d44e01aea5a4",
+            "production": 1,
+            "decimals": 8
+        },
+        "delegated_from": [],
+        "account_name": "eosio.saving",
+        "balances": [
+            {
+                "amount": "100.0000",
+                "contract": "cheeseburger",
+                "decimals": "4",
+                "currency": "CHEESE"
+            },
+            {
+                "amount": "11.3360",
+                "decimals": "4",
+                "contract": "e.rplanet",
+                "currency": "AETHER"
+            },
+            {
+                "currency": "WAX",
+                "contract": "eosio.token",
+                "decimals": "8",
+                "amount": "41259863.56738770"
+            },
+            {
+                "amount": "2500.0000",
+                "decimals": "4",
+                "contract": "goldtaptoken",
+                "currency": "GTAP"
+            },
+            {
+                "currency": "VORA",
+                "amount": "50.00000000",
+                "contract": "growharvest1",
+                "decimals": "8"
+            },
+            {
+                "currency": "WAX",
+                "decimals": "8",
+                "contract": "labs.wax",
+                "amount": "6000000.00000000"
+            },
+            {
+                "currency": "LUCKY",
+                "decimals": "8",
+                "contract": "waxluckytokn",
+                "amount": "25.00000000"
+            },
+            {
+                "currency": "WUF",
+                "amount": "506.2005",
+                "decimals": "4",
+                "contract": "wuffi"
+            },
+            {
+                "currency": "ZEL",
+                "amount": "42.0000",
+                "decimals": "4",
+                "contract": "zeldacoin123"
+            }
+        ],
+        "linkauth": [
+            {
+                "requirement": "payments",
+                "type": "transfer",
+                "code": "eosio.token"
+            }
+        ],
+        "permissions": [
+            {
+                "threshold": 1,
+                "auth": {
+                    "keys": [],
+                    "accounts": [
+                        {
+                            "permission": "active",
+                            "actor": "eosio",
+                            "weight": 1
+                        }
+                    ]
+                },
+                "perm": "active"
+            },
+            {
+                "auth": {
+                    "accounts": [
+                        {
+                            "weight": 1,
+                            "permission": "active",
+                            "actor": "eosio"
+                        }
+                    ],
+                    "keys": []
+                },
+                "threshold": 1,
+                "perm": "owner"
+            },
+            {
+                "auth": {
+                    "accounts": [
+                        {
+                            "actor": "payments.oig",
+                            "permission": "eosio.code",
+                            "weight": 1
+                        }
+                    ],
+                    "keys": []
+                },
+                "threshold": 1,
+                "perm": "payments"
+            }
+        ]
+    },
+    "text": "{\"delegated_to\":[{\"net_weight\":0,\"account_name\":\"4nbqy.wam\",\"cpu_weight\":6000000000000},{\"net_weight\":10000000000,\"account_name\":\"bcbrawlers\",\"cpu_weight\":40800000000000},{\"cpu_weight\":200000000000,\"account_name\":\"bridge.wax\",\"net_weight\":0},{\"account_name\":\"dk2ausetup11\",\"cpu_weight\":125000000000000,\"net_weight\":0},{\"net_weight\":0,\"cpu_weight\":70000000000000,\"account_name\":\"fd4b42f3f35e\"},{\"net_weight\":100000000000,\"cpu_weight\":20000000000000,\"account_name\":\"h.musicmogul\"},{\"cpu_weight\":70000000000000,\"account_name\":\"huzeafpaxmlw\",\"net_weight\":0},{\"account_name\":\"lnsuo.wam\",\"cpu_weight\":3250000000000,\"net_weight\":80000000000},{\"account_name\":\"managed.wax\",\"cpu_weight\":30000000000000,\"net_weight\":5000000000000},{\"net_weight\":0,\"cpu_weight\":20000000000000,\"account_name\":\"mint.facings\"},{\"account_name\":\"oracle.wax\",\"cpu_weight\":320000000000000,\"net_weight\":0},{\"cpu_weight\":2000000000000,\"account_name\":\"premint.nft\",\"net_weight\":0},{\"account_name\":\"redeem.nft\",\"cpu_weight\":3010000000000,\"net_weight\":2000000000},{\"net_weight\":100000000000,\"cpu_weight\":100000000000000,\"account_name\":\"rng1.wax\"},{\"account_name\":\"rng2.wax\",\"cpu_weight\":100000000000000,\"net_weight\":100000000000},{\"cpu_weight\":100000000000000,\"account_name\":\"rng3.wax\",\"net_weight\":100000000000},{\"net_weight\":0,\"cpu_weight\":70000000000000,\"account_name\":\"rwjonvzncvhq\"},{\"account_name\":\"sales.nft\",\"cpu_weight\":20000000000000,\"net_weight\":0},{\"cpu_weight\":200000000000000,\"account_name\":\"w.rplanet\",\"net_weight\":0},{\"account_name\":\"waxpins\",\"cpu_weight\":45000000000000,\"net_weight\":3000000000000}],\"resources\":null,\"chain\":{\"block_num\":469349299,\"network\":\"wax\",\"description\":\"WAX\",\"systoken\":\"WAX\",\"rex_enabled\":0,\"sync\":0,\"block_time\":\"2026-12-01 22:01:17\",\"chainid\":\"1064487b3cd1a897ce03ae5b6a865651747e2e152090f99c1d19d44e01aea5a4\",\"production\":1,\"decimals\":8},\"delegated_from\":[],\"account_name\":\"eosio.saving\",\"balances\":[{\"amount\":\"100.0000\",\"contract\":\"cheeseburger\",\"decimals\":\"4\",\"currency\":\"CHEESE\"},{\"amount\":\"11.3360\",\"decimals\":\"4\",\"contract\":\"e.rplanet\",\"currency\":\"AETHER\"},{\"currency\":\"WAX\",\"contract\":\"eosio.token\",\"decimals\":\"8\",\"amount\":\"41259863.56738770\"},{\"amount\":\"2500.0000\",\"decimals\":\"4\",\"contract\":\"goldtaptoken\",\"currency\":\"GTAP\"},{\"currency\":\"VORA\",\"amount\":\"50.00000000\",\"contract\":\"growharvest1\",\"decimals\":\"8\"},{\"currency\":\"WAX\",\"decimals\":\"8\",\"contract\":\"labs.wax\",\"amount\":\"6000000.00000000\"},{\"currency\":\"LUCKY\",\"decimals\":\"8\",\"contract\":\"waxluckytokn\",\"amount\":\"25.00000000\"},{\"currency\":\"WUF\",\"amount\":\"506.2005\",\"decimals\":\"4\",\"contract\":\"wuffi\"},{\"currency\":\"ZEL\",\"amount\":\"42.0000\",\"decimals\":\"4\",\"contract\":\"zeldacoin123\"}],\"linkauth\":[{\"requirement\":\"payments\",\"type\":\"transfer\",\"code\":\"eosio.token\"}],\"permissions\":[{\"threshold\":1,\"auth\":{\"keys\":[],\"accounts\":[{\"permission\":\"active\",\"actor\":\"eosio\",\"weight\":1}]},\"perm\":\"active\"},{\"auth\":{\"accounts\":[{\"weight\":1,\"permission\":\"active\",\"actor\":\"eosio\"}],\"keys\":[]},\"threshold\":1,\"perm\":\"owner\"},{\"auth\":{\"accounts\":[{\"actor\":\"payments.oig\",\"permission\":\"eosio.code\",\"weight\":1}],\"keys\":[]},\"threshold\":1,\"perm\":\"payments\"}]}"
+}

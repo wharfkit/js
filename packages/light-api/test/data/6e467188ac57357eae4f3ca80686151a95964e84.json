@@ -1,0 +1,181 @@
+{
+    "request": {
+        "path": "https://eos.light-api.net/api/accinfo/wax/eosio.saving",
+        "params": {
+            "method": "GET",
+            "headers": {}
+        }
+    },
+    "status": 200,
+    "json": {
+        "chain": {
+            "chainid": "1064487b3cd1a897ce03ae5b6a865651747e2e152090f99c1d19d44e01aea5a4",
+            "production": 1,
+            "decimals": 8,
+            "block_num": 469349299,
+            "sync": 1,
+            "block_time": "2026-12-01 22:01:17",
+            "network": "wax",
+            "rex_enabled": 0,
+            "systoken": "WAX",
+            "description": "WAX"
+        },
+        "resources": null,
+        "delegated_to": [
+            {
+                "cpu_weight": 6000000000000,
+                "account_name": "4nbqy.wam",
+                "net_weight": 0
+            },
+            {
+                "net_weight": 10000000000,
+                "account_name": "bcbrawlers",
+                "cpu_weight": 40800000000000
+            },
+            {
+                "account_name": "bridge.wax",
+                "cpu_weight": 200000000000,
+                "net_weight": 0
+            },
+            {
+                "account_name": "dk2ausetup11",
+                "cpu_weight": 125000000000000,
+                "net_weight": 0
+            },
+            {
+                "account_name": "fd4b42f3f35e",
+                "cpu_weight": 70000000000000,
+                "net_weight": 0
+            },
+            {
+                "cpu_weight": 20000000000000,
+                "account_name": "h.musicmogul",
+                "net_weight": 100000000000
+            },
+            {
+                "net_weight": 0,
+                "account_name": "huzeafpaxmlw",
+                "cpu_weight": 70000000000000
+            },
+            {
+                "net_weight": 80000000000,
+                "cpu_weight": 3250000000000,
+                "account_name": "lnsuo.wam"
+            },
+            {
+                "net_weight": 5000000000000,
+                "cpu_weight": 30000000000000,
+                "account_name": "managed.wax"
+            },
+            {
+                "net_weight": 0,
+                "cpu_weight": 20000000000000,
+                "account_name": "mint.facings"
+            },
+            {
+                "account_name": "oracle.wax",
+                "cpu_weight": 320000000000000,
+                "net_weight": 0
+            },
+            {
+                "account_name": "premint.nft",
+                "cpu_weight": 2000000000000,
+                "net_weight": 0
+            },
+            {
+                "net_weight": 2000000000,
+                "cpu_weight": 3010000000000,
+                "account_name": "redeem.nft"
+            },
+            {
+                "net_weight": 100000000000,
+                "cpu_weight": 100000000000000,
+                "account_name": "rng1.wax"
+            },
+            {
+                "net_weight": 100000000000,
+                "cpu_weight": 100000000000000,
+                "account_name": "rng2.wax"
+            },
+            {
+                "net_weight": 100000000000,
+                "cpu_weight": 100000000000000,
+                "account_name": "rng3.wax"
+            },
+            {
+                "cpu_weight": 70000000000000,
+                "account_name": "rwjonvzncvhq",
+                "net_weight": 0
+            },
+            {
+                "cpu_weight": 20000000000000,
+                "account_name": "sales.nft",
+                "net_weight": 0
+            },
+            {
+                "net_weight": 0,
+                "cpu_weight": 200000000000000,
+                "account_name": "w.rplanet"
+            },
+            {
+                "account_name": "waxpins",
+                "cpu_weight": 45000000000000,
+                "net_weight": 3000000000000
+            }
+        ],
+        "account_name": "eosio.saving",
+        "linkauth": [
+            {
+                "type": "transfer",
+                "requirement": "payments",
+                "code": "eosio.token"
+            }
+        ],
+        "permissions": [
+            {
+                "auth": {
+                    "accounts": [
+                        {
+                            "actor": "eosio",
+                            "permission": "active",
+                            "weight": 1
+                        }
+                    ],
+                    "keys": []
+                },
+                "threshold": 1,
+                "perm": "active"
+            },
+            {
+                "perm": "owner",
+                "auth": {
+                    "keys": [],
+                    "accounts": [
+                        {
+                            "weight": 1,
+                            "actor": "eosio",
+                            "permission": "active"
+                        }
+                    ]
+                },
+                "threshold": 1
+            },
+            {
+                "perm": "payments",
+                "threshold": 1,
+                "auth": {
+                    "accounts": [
+                        {
+                            "permission": "eosio.code",
+                            "actor": "payments.oig",
+                            "weight": 1
+                        }
+                    ],
+                    "keys": []
+                }
+            }
+        ],
+        "delegated_from": []
+    },
+    "text": "{\"chain\":{\"chainid\":\"1064487b3cd1a897ce03ae5b6a865651747e2e152090f99c1d19d44e01aea5a4\",\"production\":1,\"decimals\":8,\"block_num\":469349299,\"sync\":1,\"block_time\":\"2026-12-01 22:01:17\",\"network\":\"wax\",\"rex_enabled\":0,\"systoken\":\"WAX\",\"description\":\"WAX\"},\"resources\":null,\"delegated_to\":[{\"cpu_weight\":6000000000000,\"account_name\":\"4nbqy.wam\",\"net_weight\":0},{\"net_weight\":10000000000,\"account_name\":\"bcbrawlers\",\"cpu_weight\":40800000000000},{\"account_name\":\"bridge.wax\",\"cpu_weight\":200000000000,\"net_weight\":0},{\"account_name\":\"dk2ausetup11\",\"cpu_weight\":125000000000000,\"net_weight\":0},{\"account_name\":\"fd4b42f3f35e\",\"cpu_weight\":70000000000000,\"net_weight\":0},{\"cpu_weight\":20000000000000,\"account_name\":\"h.musicmogul\",\"net_weight\":100000000000},{\"net_weight\":0,\"account_name\":\"huzeafpaxmlw\",\"cpu_weight\":70000000000000},{\"net_weight\":80000000000,\"cpu_weight\":3250000000000,\"account_name\":\"lnsuo.wam\"},{\"net_weight\":5000000000000,\"cpu_weight\":30000000000000,\"account_name\":\"managed.wax\"},{\"net_weight\":0,\"cpu_weight\":20000000000000,\"account_name\":\"mint.facings\"},{\"account_name\":\"oracle.wax\",\"cpu_weight\":320000000000000,\"net_weight\":0},{\"account_name\":\"premint.nft\",\"cpu_weight\":2000000000000,\"net_weight\":0},{\"net_weight\":2000000000,\"cpu_weight\":3010000000000,\"account_name\":\"redeem.nft\"},{\"net_weight\":100000000000,\"cpu_weight\":100000000000000,\"account_name\":\"rng1.wax\"},{\"net_weight\":100000000000,\"cpu_weight\":100000000000000,\"account_name\":\"rng2.wax\"},{\"net_weight\":100000000000,\"cpu_weight\":100000000000000,\"account_name\":\"rng3.wax\"},{\"cpu_weight\":70000000000000,\"account_name\":\"rwjonvzncvhq\",\"net_weight\":0},{\"cpu_weight\":20000000000000,\"account_name\":\"sales.nft\",\"net_weight\":0},{\"net_weight\":0,\"cpu_weight\":200000000000000,\"account_name\":\"w.rplanet\"},{\"account_name\":\"waxpins\",\"cpu_weight\":45000000000000,\"net_weight\":3000000000000}],\"account_name\":\"eosio.saving\",\"linkauth\":[{\"type\":\"transfer\",\"requirement\":\"payments\",\"code\":\"eosio.token\"}],\"permissions\":[{\"auth\":{\"accounts\":[{\"actor\":\"eosio\",\"permission\":\"active\",\"weight\":1}],\"keys\":[]},\"threshold\":1,\"perm\":\"active\"},{\"perm\":\"owner\",\"auth\":{\"keys\":[],\"accounts\":[{\"weight\":1,\"actor\":\"eosio\",\"permission\":\"active\"}]},\"threshold\":1},{\"perm\":\"payments\",\"threshold\":1,\"auth\":{\"accounts\":[{\"permission\":\"eosio.code\",\"actor\":\"payments.oig\",\"weight\":1}],\"keys\":[]}}],\"delegated_from\":[]}"
+}

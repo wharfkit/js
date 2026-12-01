@@ -50,7 +50,7 @@ suite('Light API', function () {
         assert.instanceOf(response.permissions[0].auth.keys[0].public_key, PublicKey)
         assert.instanceOf(response.resources?.ram_bytes, UInt64)
         assert.equal(response.balances.length, 45)
-        assert.equal(response.rex.fund, '0.0000 EOS')
+        assert.equal(response.rex?.fund, '0.0000 EOS')
     })
 
     test('get_accinfo', async function () {
@@ -66,33 +66,39 @@ suite('Light API', function () {
         assert.equal(String(response.permissions[0].perm), 'active')
     })
 
-    for (const [method, fixture] of [
-        ['get_account', accountFixture],
-        ['get_accinfo', accountInfoFixture],
-    ] as const) {
-        for (const [description, resources] of [
-            ['null', null],
-            ['omitted', undefined],
-        ] as const) {
-            test(`${method} decodes delegations with ${description} resources`, async function () {
-                const client = new LightAPIClient(
-                    new APIClient({
-                        provider: new FetchProvider('https://eos.light-api.net', {
-                            fetch: async () =>
-                                Response.json({...fixture.json, resources, delegated_from: []}),
-                        }),
-                    })
-                )
-                const response = await client[method]('eos', 'teamgreymass')
+    test('get_account decodes an account without REX', async function () {
+        const response = await lightapi.get_account('wax', 'eosio.saving')
 
-                assert.isUndefined(response.resources)
-                assert.deepEqual(response.delegated_from, [])
-                assert.lengthOf(response.delegated_to, 1)
-                assert.instanceOf(response.delegated_to[0].account_name, Name)
-                assert.instanceOf(response.delegated_to[0].net_weight, Int64)
-                assert.equal(String(response.delegated_to[0].net_weight), '1')
-            })
-        }
+        assert.isUndefined(response.rex)
+        assert.lengthOf(response.balances, 9)
+    })
+
+    for (const method of ['get_account', 'get_accinfo'] as const) {
+        test(`${method} decodes delegations with null resources`, async function () {
+            const response = await lightapi[method]('wax', 'eosio.saving')
+
+            assert.isUndefined(response.resources)
+            assert.deepEqual(response.delegated_from, [])
+            assert.lengthOf(response.delegated_to, 20)
+            assert.instanceOf(response.delegated_to[0].account_name, Name)
+            assert.equal(String(response.delegated_to[0].account_name), '4nbqy.wam')
+            assert.instanceOf(response.delegated_to[0].cpu_weight, Int64)
+            assert.equal(String(response.delegated_to[0].cpu_weight), '6000000000000')
+        })
+    }
+
+    for (const [name, type, fixture] of [
+        ['AccountResponse', Types.AccountResponse, accountFixture],
+        ['AccountInfoResponse', Types.AccountInfoResponse, accountInfoFixture],
+    ] as const) {
+        test(`${name} decodes omitted resources`, function () {
+            const {resources, ...json} = fixture.json
+            const response = type.from(json)
+
+            assert.isOk(resources)
+            assert.isUndefined(response.resources)
+            assert.lengthOf(response.delegated_to, 1)
+        })
     }
 
     test('requires RAM bytes in a populated resource record', function () {

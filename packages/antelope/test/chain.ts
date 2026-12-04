@@ -392,6 +392,43 @@ suite('chain', function () {
         assert.equal(Bytes.from('beef').zeropadded(3, true).toString('hex'), '00beef')
     })
 
+    test('hex encodes only the bytes in a view', function () {
+        const bytes = Uint8Array.of(0xff, 0x00, 0xab, 0xcd, 0xee)
+        assert.equal(Bytes.from(bytes.subarray(1, 4)).hexString, '00abcd')
+        assert.equal(Bytes.from(bytes.subarray(1, 1)).hexString, '')
+
+        const large = new Uint8Array(258).fill(0xab, 1, -1)
+        assert.equal(Bytes.from(large.subarray(1, -1)).hexString, 'ab'.repeat(256))
+    })
+
+    test('hex respects a fixed-length view of a resizable buffer', function () {
+        if (typeof ArrayBuffer.prototype.resize !== 'function') {
+            this.skip()
+        }
+        const buffer = new ArrayBuffer(260, {maxByteLength: 520})
+        const view = new Uint8Array(buffer, 2, 256).fill(0xab)
+        const bytes = new Bytes(view)
+        assert.equal(bytes.hexString, 'ab'.repeat(256))
+
+        buffer.resize(2)
+        assert.equal(bytes.hexString, '')
+    })
+
+    test('hex preserves indexed bytes when a view overrides its metadata', function () {
+        class OffsetView extends Uint8Array {
+            get byteOffset() {
+                return 0
+            }
+        }
+        const buffer = new Uint8Array(258).fill(0xab, 1, -1).buffer
+        const view = new OffsetView(buffer, 1, 256)
+        const bytes = new Bytes(view)
+        assert.equal(bytes.hexString, 'ab'.repeat(256))
+
+        Object.defineProperty(view, 'length', {value: 32})
+        assert.equal(bytes.hexString, 'ab'.repeat(32))
+    })
+
     test('time', function () {
         const now = new Date()
         assert.equal(TimePoint.from(now).toMilliseconds(), now.getTime())

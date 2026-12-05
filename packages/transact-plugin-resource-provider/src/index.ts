@@ -195,7 +195,6 @@ export class TransactPluginResourceProvider extends AbstractTransactPlugin {
 
         // Perform the request to the resource provider.
         let response: Response
-        let json: ResourceProviderResponse
         try {
             response = await context.fetch(url, {
                 method: 'POST',
@@ -205,19 +204,20 @@ export class TransactPluginResourceProvider extends AbstractTransactPlugin {
                     signer: context.permissionLevel,
                 }),
             })
-            json = await response.json()
         } catch (error) {
             this.reportUnavailable(context, t, String(error))
             return {
                 request,
             }
         }
+        const json: ResourceProviderResponse | undefined = await response
+            .json()
+            .catch(() => undefined)
 
-        // If the resource provider refused to process this request
-        // OR the status isn't an expected 200 or 402,
-        // return the original request without modification.
-        if (![200, 402].includes(response.status)) {
-            const reason = (json as {message?: string})?.message || `HTTP ${response.status}`
+        // Continue without the resource provider unless it returned a readable 200 or 402.
+        if (!json || ![200, 402].includes(response.status)) {
+            const reason =
+                (json as {message?: string} | undefined)?.message || `HTTP ${response.status}`
             this.reportUnavailable(context, t, reason)
             return {
                 request,

@@ -418,6 +418,51 @@ suite('resource provider', function () {
             const status = ui.messages.find((m) => m.startsWith('status:'))
             assert.include(status, 'Error: Bad Request')
         })
+        test('reports the HTTP status when the provider error is not JSON', async function () {
+            const ui = new (class extends MockUserInterface {
+                translate(key: string, options?: {default?: string}) {
+                    return options?.default || key
+                }
+            })()
+            const session = new Session(
+                {
+                    ...mockSessionArgs,
+                    permissionLevel: 'wharfkit1113@test',
+                },
+                {
+                    ...mockSessionOptions,
+                    ui,
+                    fetch: (url: string, init?: RequestInit) => {
+                        if (url.endsWith('/v1/resource_provider/request_transaction')) {
+                            return Promise.resolve(
+                                new Response('<html>Bad Gateway</html>', {status: 502})
+                            )
+                        }
+                        return mockFetch(url, init)
+                    },
+                    transactPlugins: [new TransactPluginResourceProvider()],
+                }
+            )
+            const response = await session.transact(
+                {
+                    action: {
+                        authorization: [{actor: 'wharfkit1113', permission: 'test'}],
+                        account: 'eosio.token',
+                        name: 'transfer',
+                        data: {
+                            from: 'wharfkit1113',
+                            to: 'wharfkittest',
+                            quantity: '0.0001 EOS',
+                            memo: 'wharfkit is the best... <3',
+                        },
+                    },
+                },
+                {broadcast: false}
+            )
+            assert.lengthOf(response.transaction?.actions || [], 1)
+            const status = ui.messages.find((m) => m.startsWith('status:'))
+            assert.include(status, '(HTTP 502)')
+        })
         test('gracefully handles network failure when endpoint is unreachable', async function () {
             this.timeout(5000)
             const session = new Session(

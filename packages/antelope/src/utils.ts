@@ -38,11 +38,39 @@ function buildHexLookup() {
     }
 }
 
+const {toHex} = Uint8Array.prototype as Uint8Array & {toHex?: () => string}
+const runtimeProcess = globalThis.process
+const nativeBuffer = runtimeProcess?.getBuiltinModule?.('node:buffer')?.Buffer
+const [bunMajor, bunMinor] = runtimeProcess?.versions?.bun?.split('.').map(Number) ?? []
+// Bun 1.4.0 fixed Buffer.from ignoring the length on resizable and growable buffers.
+const bunIgnoresBufferLength = bunMajor === 1 && bunMinor < 4
+// Short views are cheaper to encode with toHex or the lookup than with a Buffer wrapper.
+const bufferMinLength = typeof toHex === 'function' ? 128 : 16
+
 export function arrayToHex(array: ArrayLike<number>) {
+    const len = array.length
+    if (len === 0) {
+        return ''
+    }
+    const useBuffer = nativeBuffer && len >= bufferMinLength
+    if (
+        (useBuffer || typeof toHex === 'function') &&
+        array instanceof Uint8Array &&
+        ArrayBuffer.isView(array)
+    ) {
+        if (useBuffer) {
+            const {buffer, byteOffset} = array
+            if (!bunIgnoresBufferLength || (buffer instanceof ArrayBuffer && !buffer.resizable)) {
+                return nativeBuffer.from(buffer, byteOffset, len).toString('hex')
+            }
+        }
+        if (typeof toHex === 'function') {
+            return toHex.call(array)
+        }
+    }
     if (!hexLookup.enc) {
         buildHexLookup()
     }
-    const len = array.length
     const rv = new Array<string>(len)
     for (let i = 0; i < len; ++i) {
         rv[i] = hexLookup.enc![array[i]]

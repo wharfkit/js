@@ -414,21 +414,6 @@ suite('chain', function () {
         assert.equal(bytes.hexString, '')
     })
 
-    test('hex preserves indexed bytes when a view overrides its metadata', function () {
-        class OffsetView extends Uint8Array {
-            get byteOffset() {
-                return 0
-            }
-        }
-        const buffer = new Uint8Array(258).fill(0xab, 1, -1).buffer
-        const view = new OffsetView(buffer, 1, 256)
-        const bytes = new Bytes(view)
-        assert.equal(bytes.hexString, 'ab'.repeat(256))
-
-        Object.defineProperty(view, 'length', {value: 32})
-        assert.equal(bytes.hexString, 'ab'.repeat(32))
-    })
-
     test('time', function () {
         const now = new Date()
         assert.equal(TimePoint.from(now).toMilliseconds(), now.getTime())

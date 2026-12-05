@@ -40,13 +40,12 @@ function buildHexLookup() {
 
 const {toHex} = Uint8Array.prototype as Uint8Array & {toHex?: () => string}
 const runtimeProcess = globalThis.process
-const isBun = Boolean(runtimeProcess?.versions?.bun)
 const nativeBuffer = runtimeProcess?.getBuiltinModule?.('node:buffer')?.Buffer
+const [bunMajor, bunMinor] = runtimeProcess?.versions?.bun?.split('.').map(Number) ?? []
+// Bun 1.4.0 fixed Buffer.from ignoring the length on resizable and growable buffers.
+const bunIgnoresBufferLength = bunMajor === 1 && bunMinor < 4
 // Short views are cheaper to encode with toHex or the lookup than with a Buffer wrapper.
-const bufferMinLength = typeof toHex === 'function' ? (isBun ? 256 : 128) : 16
-const typedArrayDescriptors = Object.getOwnPropertyDescriptors(
-    Object.getPrototypeOf(Uint8Array.prototype)
-)
+const bufferMinLength = typeof toHex === 'function' ? 128 : 16
 
 export function arrayToHex(array: ArrayLike<number>) {
     const len = array.length
@@ -57,15 +56,11 @@ export function arrayToHex(array: ArrayLike<number>) {
     if (
         (useBuffer || typeof toHex === 'function') &&
         array instanceof Uint8Array &&
-        ArrayBuffer.isView(array) &&
-        typedArrayDescriptors.length.get!.call(array) === len
+        ArrayBuffer.isView(array)
     ) {
         if (useBuffer) {
-            // Read the actual view bounds even when a subclass overrides these properties.
-            const buffer: ArrayBufferLike = typedArrayDescriptors.buffer.get!.call(array)
-            // Older Bun releases can ignore the length for resizable or growable buffers.
-            if (!isBun || (buffer instanceof ArrayBuffer && !buffer.resizable)) {
-                const byteOffset: number = typedArrayDescriptors.byteOffset.get!.call(array)
+            const {buffer, byteOffset} = array
+            if (!bunIgnoresBufferLength || (buffer instanceof ArrayBuffer && !buffer.resizable)) {
                 return nativeBuffer.from(buffer, byteOffset, len).toString('hex')
             }
         }

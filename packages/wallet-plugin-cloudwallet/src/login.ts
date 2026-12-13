@@ -1,6 +1,24 @@
-import {UserInterfaceTranslateOptions} from '@wharfkit/session'
+import {LoginContext, UserInterfaceTranslateOptions} from '@wharfkit/session'
 import {WAXCloudWalletLoginResponse} from './types'
 import {isValidEvent, registerCloseListener} from './utils'
+import {version} from './version'
+
+export function buildLoginUrl(
+    baseUrl: string,
+    context: Pick<LoginContext, 'appName' | 'arbitrary'>
+) {
+    const url = new URL('/cloud-wallet/login', baseUrl)
+    url.searchParams.set('v', version)
+    url.searchParams.set('scope', String(context.appName))
+    const {nonce, identityProof} = context.arbitrary
+    if (identityProof === true) {
+        url.searchParams.set('proof', 'true')
+    }
+    if (nonce) {
+        url.searchParams.set('n', btoa(nonce))
+    }
+    return url
+}
 
 export async function popupLogin(
     t: (key: string, options?: UserInterfaceTranslateOptions) => string,

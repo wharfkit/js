@@ -1,4 +1,13 @@
-import {Asset, Name, NameType, PublicKeyType, Signature, Struct, UInt32} from '@wharfkit/session'
+import {
+    Asset,
+    IdentityProofType,
+    Name,
+    NameType,
+    PublicKeyType,
+    Signature,
+    Struct,
+    UInt32,
+} from '@wharfkit/session'
 
 // ABI Definitions to decode data
 @Struct.type('buyrambytes')
@@ -24,6 +33,7 @@ export interface WAXCloudWalletLoginResponse extends WAXCloudWalletResponse {
     pubKeys: PublicKeyType[]
     userAccount: NameType
     permission?: string
+    proof?: {data?: IdentityProofType}
 }
 
 export interface WAXCloudWalletSigningResponse extends WAXCloudWalletResponse {

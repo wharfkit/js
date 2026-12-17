@@ -3,7 +3,6 @@ import {
     Cancelable,
     cancelable,
     ChainId,
-    IdentityProof,
     LoginContext,
     PermissionLevel,
     PromptResponse,
@@ -20,7 +19,7 @@ import {
     WalletPluginSignResponse,
 } from '@wharfkit/session'
 
-import {buildLoginUrl, popupLogin} from './login'
+import {buildLoginRequest, popupLogin, readIdentityProof} from './login'
 import {popupTransact} from './sign'
 import {WAXCloudWalletSigningResponse} from './types'
 import {validateModifications} from './utils'
@@ -110,7 +109,8 @@ export class WalletPluginCloudWallet extends AbstractWalletPlugin implements Wal
         // Retrieve translation helper from the UI, passing the app ID
         const t = context.ui.getTranslate(this.id)
 
-        const response = await popupLogin(t, buildLoginUrl(this.url, context))
+        const request = buildLoginRequest(this.url, context, this.options?.identityProof)
+        const response = await popupLogin(t, request.url)
 
         // If failed due to no response or no verified response, throw error
         if (!response) {
@@ -125,10 +125,7 @@ export class WalletPluginCloudWallet extends AbstractWalletPlugin implements Wal
             )
         }
 
-        let identityProof: IdentityProof | undefined = undefined
-        if ((response as any)?.proof?.data?.signature) {
-            identityProof = IdentityProof.from((response as any)?.proof.data as any)
-        }
+        const identityProof = readIdentityProof(response.proof, request, context.chain.id)
         return new Promise((resolve) => {
             if (!context.chain) {
                 throw new Error('A chain must be selected to login with.')

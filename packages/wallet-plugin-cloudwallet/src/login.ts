@@ -1,23 +1,54 @@
-import {LoginContext, UserInterfaceTranslateOptions} from '@wharfkit/session'
+import {
+    Checksum256Type,
+    IdentityProof,
+    LoginContext,
+    Name,
+    UserInterfaceTranslateOptions,
+} from '@wharfkit/session'
 import {WAXCloudWalletLoginResponse} from './types'
 import {isValidEvent, registerCloseListener} from './utils'
 import {version} from './version'
 
-export function buildLoginUrl(
+export function buildLoginRequest(
     baseUrl: string,
-    context: Pick<LoginContext, 'appName' | 'arbitrary'>
+    context: Pick<LoginContext, 'appName' | 'arbitrary'>,
+    identityProof = false
 ) {
     const url = new URL('/cloud-wallet/login', baseUrl)
+    const appName = String(context.appName)
     url.searchParams.set('v', version)
-    url.searchParams.set('scope', String(context.appName))
-    const {nonce, identityProof} = context.arbitrary
-    if (identityProof === true) {
+    url.searchParams.set('scope', appName)
+    const {nonce, cloudwallet} = context.arbitrary
+    const override = cloudwallet?.identityProof
+    const requestProof = typeof override === 'boolean' ? override : identityProof === true
+    if (requestProof) {
         url.searchParams.set('proof', 'true')
     }
     if (nonce) {
         url.searchParams.set('n', btoa(nonce))
     }
-    return url
+    return {url, scope: String(nonce || appName), proofRequired: requestProof || Boolean(nonce)}
+}
+
+export function readIdentityProof(
+    proof: WAXCloudWalletLoginResponse['proof'],
+    request: ReturnType<typeof buildLoginRequest>,
+    chainId: Checksum256Type
+) {
+    if (!proof?.data) {
+        if (request.proofRequired) {
+            throw new Error('Cloud Wallet did not return the requested identity proof.')
+        }
+        return undefined
+    }
+    const identityProof = IdentityProof.from(proof.data)
+    if (!identityProof.chainId.equals(chainId)) {
+        throw new Error('Cloud Wallet identity proof chain does not match the selected chain.')
+    }
+    if (!identityProof.scope.equals(Name.from(request.scope))) {
+        throw new Error('Cloud Wallet identity proof scope does not match the login request.')
+    }
+    return identityProof
 }
 
 export async function popupLogin(

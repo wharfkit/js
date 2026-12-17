@@ -1,45 +1,46 @@
-export function buildQueryParams(
-    params?: {[key: string]: any},
-    extra?: {[key: string]: string}
-): string {
-    const queryParts = buildBodyParams(params, extra)
-    const queryParams = Object.keys(queryParts).length
-        ? '?' + new URLSearchParams(queryParts).toString()
-        : ''
+type BodyValue = string | number | boolean
 
-    return queryParams
-}
+const dataKey = /^(?:data|template_data|mutable_data|immutable_data)([.:])/
 
 export function buildBodyParams(
     params?: {[key: string]: any},
     extra?: {[key: string]: string}
-): {[key: string]: any} {
-    let options = serializeQueryParams(params)
-    options = fixPostArguments(options)
-    return Object.assign(extra ? extra : {}, options)
+): {[key: string]: BodyValue} {
+    return Object.assign({}, extra, serializeQueryParams(params))
 }
 
-export function fixPostArguments(params) {
-    // https://github.com/pinknetworkx/eosio-contract-api/issues/131
-    const options = {...params}
-    for (const key of ['page', 'limit', 'before', 'after', 'burned'])
-        if (key in options) {
-            options[key] = String(options[key])
-        }
-    return options
-}
-
-export function serializeQueryParams(params?: {[key: string]: any}): {[key: string]: any} {
+// The API reads filters as strings; 'null' is its "no id" sentinel, so null stays.
+export function serializeQueryParams(params?: {[key: string]: any}): {[key: string]: BodyValue} {
     const result = {}
     for (const [key, value] of Object.entries(params || {})) {
-        if (['boolean', 'number'].includes(typeof value)) {
-            result[key] = value
+        if (value === undefined) {
+            continue
+        }
+        const data = dataKey.exec(key)
+        if (data) {
+            // Untyped data keys keep their JSON type; typed ones go as text for the API to parse.
+            const primitive = ['string', 'number', 'boolean'].includes(typeof value)
+            result[key] = data[1] === '.' && primitive ? value : String(value)
         } else {
-            result[key] = String(value)
+            result[key] = typeof value === 'number' ? decimal(value) : String(value)
         }
     }
 
     return result
+}
+
+// The API's number patterns reject exponent forms such as 1e-8 and 1e+21.
+function decimal(number: number): string {
+    if (Number.isInteger(number)) {
+        return BigInt(number).toString()
+    }
+    const text = String(number)
+    const match = /^(-?)(\d)(?:\.(\d+))?e-(\d+)$/.exec(text)
+    if (!match) {
+        return text
+    }
+    const [, sign, lead, rest = '', exponent] = match
+    return `${sign}0.${'0'.repeat(Number(exponent) - 1)}${lead}${rest}`
 }
 
 /**

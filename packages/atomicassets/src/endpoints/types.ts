@@ -71,6 +71,12 @@ export class TokenAmount extends Token {
     @Struct.field(UInt64) declare amount: UInt64
 }
 
+@Struct.type('listing_price')
+export class ListingPrice extends TokenAmount {
+    /** Raw Delphi oracle rate, supplied as a JSON number for sales with a conversion pair. */
+    @Struct.field(UInt64, {optional: true}) declare median?: UInt64
+}
+
 @Struct.type('trading_pair')
 export class TradingPair extends Struct {
     @Struct.field('string') declare listing_symbol: string
@@ -354,7 +360,7 @@ export class SaleObject extends Struct {
     @Struct.field(Name) declare seller: Name
     @Struct.field(Name, {optional: true}) declare buyer: Name
     @Struct.field(UInt64) declare offer_id: UInt64
-    @Struct.field(TokenAmount) declare price: TokenAmount
+    @Struct.field(ListingPrice) declare price: ListingPrice
     @Struct.field(UInt64) declare listing_price: UInt64
     @Struct.field('string') declare listing_symbol: string
     @Struct.field(MarketAssetObject, {array: true}) declare assets: MarketAssetObject[]

@@ -138,8 +138,13 @@ suite('Sale', function () {
 
     test('purchase', function () {
         const takerM = 'x.nft'
-        const token = AntelopeAsset.from('0.0001 WAX')
-        const action = testSale.purchase(accountName, token.value, takerM)
+        const {price} = Types.SaleObject.from({
+            ...testSale.data,
+            price: {...testSale.data.price, median: 30},
+        })
+        assert.instanceOf(price, Types.ListingPrice)
+        if (!price.median) throw new Error('Missing sale oracle rate')
+        const action = testSale.purchase(accountName, price.median, takerM)
 
         assert.isTrue(action.account.equals('atomicmarket'))
         assert.isTrue(action.name.equals('purchasesale'))
@@ -151,7 +156,7 @@ suite('Sale', function () {
         })
         assert.isTrue(decoded.buyer.equals(accountName))
         assert.isTrue(decoded.sale_id.equals(testSale.saleId))
-        assert.isTrue(decoded.intended_delphi_median.equals(token.value))
+        assert.isTrue(decoded.intended_delphi_median.equals(30))
         assert.isTrue(decoded.taker_marketplace.equals(takerM))
     })
 

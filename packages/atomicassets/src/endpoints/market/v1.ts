@@ -913,6 +913,8 @@ export class MarketV1APIClient {
         schema_name?: NameType[]
         template_id?: Int32Type[]
         hide_unlisted_templates?: boolean
+        /** Include listing counts and lowest sale prices on AtomicAssets API 2.8.0+. */
+        include_listings?: boolean
         ids?: UInt64Type[]
         lower_bound?: string
         upper_bound?: string
